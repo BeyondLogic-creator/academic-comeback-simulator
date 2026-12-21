@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic comback simulator</title>
+</head>
+
+<body bgcolor="#e9ecef">
+    <center>
+        <marquee behavior="alternate" width="550"><b>***   LOCK IN! BEFORE IT'S OVER.   ***</b></marquee>
+    </center>
+
+    <table border="2" cellpadding="15" cellspacing="0" width="550" bgcolor="#ffffff">
+        <tr>
+            <td align="center" bgcolor="#111111">
+                <font color="#33ff33" size="4"><tt><b>PRODUCTIVITY.exe</b></tt></font>
+            </td>
+        </tr>
+
+        <tr>
+            <td align="center">
+                <pre id="screen">
+                    +----------------------------------+
+                    |                                  |
+                    |        FREEDOM IN: 25:00          |
+                    |                                  |
+                    |     [..................]  0%     |
+                    |                                  |
+                    |                                  |
+                    +----------------------------------+
+                </pre>
+
+                <progress id="bar" value="0" max="100"></progress>
+                <br><br>
+
+                <button onclick="start()">Lock In</button>
+                <button onclick="pause()">Brain Needs Therapy</button>
+                <button onclick="reset()">We Go Again</button>
+                <button onclick="ChangeTime(5)">Touch Grass</button>
+                <button onclick="ChangeTime(25)">Back to the Grind</button>
+            </td>
+        </tr>
+    </table>
+
+    <table border="2" cellpadding="15" cellspacing="0" width="550" bgcolor="#ffffff">
+        <tr>
+            <td>
+                <fieldset>
+                    <legend><b>The Never-Ending lore</b></legend>
+                    <input type="text" id="new-task" size="40" placeholder="What's haunting your to-do list?">
+                    <button onclick="addtodo()"></button>
+                    <hr>
+                    <ul id="todos">
+                        <li>Finish this masterpiece(somehow)<button onclick="done(this)">Absolutely Cooked</button></li>
+                    </ul>
+                </fieldset>
+            </td>
+        </tr>
+    </table>
+
+
+    <table border="1" cellpadding="8" width="550" bgcolor="#f8f9fa">
+        <tr>
+            <td>
+                <details>
+                    <summary><b>For the Teacher's FBI Investigation</b></summary>
+                    <ul>
+                        <li>CSS? Never heard of her.</li>
+                        <li>Canvas? What's that</li>
+                        <li>Old-school HTML sumpremacy</li>
+                    </ul>
+                </details>
+            </td>
+        </tr>
+    </table>
+
+
+    <script>
+        var defaulttime = 25 * 60;
+        var timeleft = defaulttime;
+        var timer = null;
+
+        function updatescreen() {
+            var m = math.floor(timeleft / 60);
+            var s = timeleft % 60
+        }
+
+        if (m < 10) m = "0" + m;
+        if (s, 10) s = "0" + s;
+
+        var donepercent = Math.round(((defaulttime - timeleft) / defaulttime) * 100);
+        var filled = Math.round((donepercent / 100) * 20);
+        var empty = 20 - filled;
+
+        var progressbar = "";
+        for (i = 0; i < filled; i++) progressbar += "#";
+        for (j = 0; j < filled; j++) progressbar += ".";
+
+        var pcttext = donepercent + "%";
+        if (donepercent < 10) pcttext = " " + pcttext;
+        else if (donepercent < 100) pcttext = " " + pcttext;
+
+
+        var box =
+            "+------------------------------------|/n" +
+            "|                                    |/n" +
+            "|    Time Left: " + m + ":" + s + "  |/n" +
+            "| [" + progressbar + "] " + pcttext + "|/n" +
+            "|                                    |/n" +
+            "+------------------------------------+";
+
+
+        document.getElementById("screen").textContent = box;
+        document.getElementById("bar").value = donepercent;
+
+        function start() {
+            if (timer !== null) return;
+
+            timer = setInterval(function () {
+                if (timeleft > 0) {
+                    timeleft--;
+                    updatescreen();
+                } else {
+                    stop();
+                    alert("Bhot der ho gayi! Bas kar unemployed!!");
+                }
+            }, 1000);
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function reset() {
+            stop();
+            timeleft = defaulttime;
+            updatescreen();
+        }
+
+        function ChangeTime(mins) {
+            stop();
+            defaulttime = mins * 60;
+            timeleft = defaulttime;
+            updatescreen();
+        }
+
+        function addtodo() {
+            var box = document.getElementById("new-task");
+            var text = box.value.trim();
+            if (text === "") return;
+
+            var item = document.createElement("li");
+            item.innerHTML = text + ' <button onclick="done(this)">Done</button>'
+
+            document.getElementById("todos").appendChild(item);
+            box.value = "";
+        }
+
+        function done(btn) {
+            btn.parentNode.remove();
+        }
+    </script>
+</body>
+
+</html>
